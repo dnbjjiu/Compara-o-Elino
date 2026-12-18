@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TJAC · Comparativo de Indicadores 2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --brand: #a01128;
+      --ink: #302026;
+      --muted: #625159;
+      --line: #e6d9de;
+      --cnj: #64454f;
+      --cnj-bg: #f7f2f4;
+      --alvank: var(--brand);
+      --alvank-bg: #fcf0f2;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f5f6; color: var(--ink); font: 1rem/1.55 "Segoe UI", system-ui, sans-serif; }
+    a { color: inherit; text-underline-offset: .23em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    header { background: var(--brand); color: white; padding: 32px 0; }
+    .masthead { display: flex; flex-wrap: wrap; gap: 20px 26px; align-items: center; }
+    .masthead > div { flex: 1 1 340px; }
+    .logo { display: block; width: 152px; max-width: 100%; padding: 12px; background: white; border-radius: 7px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(1.8rem, 4.2vw, 2.9rem); line-height: 1.12; letter-spacing: -.035em; margin-bottom: 7px; }
+    header p:last-child { color: #ffe9ed; margin-bottom: 0; }
+    main { padding-block: 26px 56px; }
+    .sources, .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .source { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 10px; }
+    .cnj { --accent: var(--cnj); --tint: var(--cnj-bg); }
+    .alvank { --accent: var(--alvank); --tint: var(--alvank-bg); }
+    .source, .reading { background: var(--tint); }
+    .source strong, .source a, .reading-name { color: var(--accent); }
+    .source a { font-size: .85rem; }
+    .notice { margin: 14px 0 22px; color: var(--muted); font-size: .9rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 23px; }
+    button { cursor: pointer; font: inherit; font-weight: 650; font-size: .88rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); padding: 8px 13px; }
+    button:hover { border-color: var(--brand); }
+    button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .group + .group { margin-top: 28px; }
+    h2 { font-size: 1.3rem; letter-spacing: -.018em; margin-bottom: 10px; }
+    .cards { display: grid; gap: 12px; }
+    article { min-width: 0; padding: 15px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    article h3 { margin-bottom: 10px; font-size: 1rem; line-height: 1.35; }
+    .reading { min-width: 0; padding: 11px 13px 13px; border-radius: 7px; border-top: 2px solid var(--accent); }
+    .reading-name { font-size: .72rem; font-weight: 800; letter-spacing: .07em; margin-bottom: 4px; }
+    .metrics { margin: 0; display: grid; gap: 4px 12px; }
+    .metric { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+    dt { order: 1; color: var(--muted); font-size: .84rem; }
+    dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .metric:first-child dd { font-size: clamp(1.25rem, 3.2vw, 1.8rem); letter-spacing: -.035em; line-height: 1.18; }
+    .reference { margin: 9px 0 0; color: var(--muted); font-size: .78rem; }
+    .details { margin: 5px 0 0; font-size: .82rem; }
+    .grades { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 13px; font-size: .83rem; text-align: left; }
+    .grades caption { text-align: left; font-weight: 700; margin-bottom: 4px; }
+    .grades th, .grades td { border-bottom: 1px solid var(--line); padding: 6px 7px; overflow-wrap: anywhere; }
+    .grades thead th { background: #f3e7ea; }
+    .grades tbody th { font-weight: 600; }
+    .grades td { font-variant-numeric: tabular-nums; vertical-align: top; }
+    .grades td:last-child { color: var(--brand); }
+    .grade-value { display: block; }
+    .grades .blank { color: var(--muted); }
+    .method { margin: 8px 0 0; color: var(--muted); font-size: .82rem; }
+    .original { margin-top: 10px; padding: 8px 0 2px; font-size: .82rem; border-top: 1px solid var(--line); }
+    .original summary { cursor: pointer; font-weight: 650; color: var(--brand); }
+    .original p { margin: 6px 0 4px; }
+    footer { border-top: 1px solid var(--line); padding-block: 16px 26px; color: var(--muted); font-size: .85rem; }
+    @media (min-width: 900px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .group:first-child .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .group:first-child .pair { gap: 7px; }
+      .group:first-child .reading { padding-inline: 9px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 24px); }
+      header { padding-block: 27px 24px; }
+      .sources, .pair { gap: 7px; }
+      article { padding: 11px; }
+      .reading, .source { padding-inline: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap masthead">
+      <img class="logo" src="apuracao-tjac-2026/logo-tjac.svg" alt="Poder Judiciário do Estado do Acre">
+      <div>
+        <h1>Comparativo de indicadores do TJAC em 2026</h1>
+        <p>Estatísticas processuais, Metas Nacionais e violência contra a mulher.</p>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="sources" aria-label="Fontes">
+      <div class="source cnj"><strong>CNJ · DataJud</strong><a href="https://justica-em-numeros.cnj.jus.br/painel-estatisticas/" target="_blank" rel="noopener">Abrir painel do CNJ ↗</a></div>
+      <div class="source alvank"><strong>Alvank · TJAC</strong><a href="https://estatistica.tjac.jus.br/" target="_blank" rel="noopener">Abrir painel do TJAC ↗</a></div>
+    </div>
+    <p class="notice">Consulta de 18/12/2026. As fontes usam datas e recortes próprios. O travessão indica ausência de valor publicado ou confirmado. A indicação “sem base” identifica denominador zero.</p>
+    <nav class="filters" aria-label="Filtrar indicadores">
+      <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-filter="indicadores" aria-pressed="false">IAD, TCL e TPL</button>
+      <button type="button" data-filter="metas" aria-pressed="false">Metas 1 a 8 e 10</button>
+      <button type="button" data-filter="violencia" aria-pressed="false">Violência contra a mulher</button>
+    </nav>
+    <div id="comparativo"></div>
+    <noscript>Ative o JavaScript para visualizar os cards comparativos.</noscript>
+  </main>
+  <footer class="wrap"><a href="https://www.cnj.jus.br/gestao-estrategica-e-planejamento/metas/justica-estadual/" target="_blank" rel="noopener">Regras e glossário das Metas Nacionais · CNJ ↗</a></footer>
+  <script>
+    const cnjCorte = 'DataJud · referência em 31/10/2026';
+    const localDez = 'Painel TJAC · atualização em 17/12/2026';
+    const localNov = 'Painel TJAC · última movimentação em 30/11/2026';
+    const grades = ['1º grau', '2º grau', 'Juizado Especial', 'Turma Recursal'];
+    const groups = [
+      {
+        id: 'indicadores',
+        title: 'Indicadores processuais',
+        cards: [
+          {
+            title: 'IAD · Índice de Atendimento à Demanda',
+            cnj: [[['103,97%', '']], cnjCorte, 'Janela móvel de 12 meses.'],
+            alvank: [[['103,14%', '']], localDez, '59.623 baixados e 57.806 entradas. Janela de 01/07/2026 a 30/06/2027, em andamento.'],
+            byGrade: [['101,12%', '95,68%', '112,09%', '124,82%'], ['106,19%', '93,08%', '109,25%', '57,02%']]
+          },
+          {
+            title: 'TCL · Taxa de Congestionamento Líquida',
+            cnj: [[['49,44%', '']], cnjCorte, 'Taxa bruta no mesmo painel: 55,17%.'],
+            alvank: [[['35,01%', '']], localNov, '47.245 pendentes líquidos e 87.712 baixados.'],
+            byGrade: [['57,67%', '34,74%', '29,39%', '32,04%'], ['40,53%', '36,02%', '18,75%', '35,68%']]
+          },
+          {
+            title: 'TPL · Tempo Médio dos Pendentes Líquidos',
+            cnj: [[['675 dias', '']], cnjCorte],
+            alvank: [[['321,82 dias', '']], localNov, '47.243 processos no painel.'],
+            byGrade: [['787 dias', '146 dias', '238 dias', '350 dias'], ['397,03 dias', '142,37 dias', '113,17 dias', '89,43 dias']]
+          }
+        ]
+      },
+      {
+        id: 'metas',
+        title: 'Metas Nacionais',
+        cards: [
+          {
+            title: 'Meta 1 · Julgar mais processos que os distribuídos',
+            cnj: [[['103,46%', 'cumprimento']], cnjCorte, '60.449 julgados e 58.425 distribuídos.'],
+            alvank: [[['99,66%', 'cumprimento']], localDez, '243 processos indicados como necessários para cumprir.'],
+            byGrade: [['101,62%', '97,93%', '113,08%', '99,09%'], ['100,56%', '97,71%', '101,86%', '82,43%']],
+            original: ['A exportação de 17/12 citada no Word registra 101,62% no 1º grau, 97,93% no 2º grau, 113,08% nos Juizados e 99,09% nas Turmas. Os valores coincidem com o CNJ.']
+          },
+          {
+            title: 'Meta 2 · Processos antigos',
+            cnj: [[['121,23%', '1º grau'], ['111,11%', '2º grau'], ['104,83%', 'Juizados e Turmas'], ['84,21%', 'processos mais antigos']], cnjCorte],
+            alvank: [[['100,00%', 'cartão local']], localDez],
+            byGrade: [['121,23%', '111,11%', { value: '104,83%', span: 2, label: 'Juizados e Turmas em conjunto' }], ['100,00%', null, '100,00%', '100,00%']],
+            original: ['1º grau: 39.090 de 40.308, com cumprimento de 121,23%. 2º grau: 2.688 de 2.690, com 111,11%. Juizados e Turmas: 8.973 de 9.012, com 104,83%. Mais antigos: 80 de 95, com 84,21%.', 'meta-02.png']
+          },
+          {
+            title: 'Meta 3 · Conciliação',
+            cnj: [[['100,00%', 'cumprimento'], ['19,16%', 'índice de conciliação']], cnjCorte],
+            alvank: [[], localDez, 'Cumprimento consultado por instância.'],
+            byGrade: [['100,00%', null, '79,01%', null], ['100,00%', null, '100,84%', null]],
+            original: ['Cumprimento geral de 100,00%, índice de 22,78% e 7.825 conciliações. Por grau, 100,00% no 1º grau e 109,12% no Juizado Especial. A data de corte não está visível.', 'meta-03.png']
+          },
+          {
+            title: 'Meta 4 · Crimes contra a administração e improbidade',
+            cnj: [[['152,58%', 'crimes'], ['98,88%', 'improbidade']], cnjCorte, '962 de 970 em crimes e 176 de 178 em improbidade.'],
+            alvank: [[], localDez, 'O cartão local exibe um percentual por instância.'],
+            byGrade: [[['152,17% crimes', '98,79% improbidade'], ['153,85% crimes', '100,00% improbidade'], '153,85% crimes', '153,85% crimes'], ['100,00%', '100,00%', null, '100,00%']],
+            original: ['Crimes: 152,58%, com 962 de 970. Improbidade: 98,88%, com 176 de 178. Os percentuais por grau da captura coincidem com os exibidos no CNJ.', 'meta-04.png']
+          },
+          {
+            title: 'Meta 5 · Congestionamento na fase de conhecimento',
+            cnj: [[['100,00%', 'cumprimento'], ['43,84%', 'taxa de 2026'], ['41,46%', 'taxa de 2025']], cnjCorte, 'Cláusula de barreira: 52%.'],
+            alvank: [[], localDez, 'Percentual de cumprimento por instância.'],
+            byGrade: [['100,00%', null, '100,00%', null], ['115,43%', null, '113,92%', null]],
+            original: ['Cumprimento de 100,00% no 1º grau e no Juizado Especial. Congestionamento de 43,84% em 2026 e 41,46% em 2025. A meta estadual incide sobre a fase de conhecimento do 1º grau e dos Juizados.', 'meta-05.png']
+          },
+          {
+            title: 'Meta 6 · Ações ambientais',
+            cnj: [[['162,81%', 'cumprimento']], cnjCorte, '232 de 285 processos resolvidos.'],
+            alvank: [[], localDez, 'Cumprimento consultado por instância.'],
+            byGrade: [['144,88%', '200,00%', '173,72%', '200,00%'], ['159,35%', '189,47%', '169,86%', '200,00%']],
+            original: ['232 de 285 processos resolvidos. Por grau, 144,88% no 1º grau, 200,00% no 2º, 173,72% no Juizado e 200,00% na Turma Recursal. O valor geral está truncado na captura.', 'meta-06.png']
+          },
+          {
+            title: 'Meta 7 · Indígenas, quilombolas e racismo',
+            cnj: [[['200,00%', 'indígenas'], ['100%', 'quilombolas'], ['146,67%', 'racismo']], cnjCorte, 'Respectivamente: 2 de 2, 0 de 0 e 11 de 15 processos.'],
+            alvank: [[], localDez, 'Percentual do cartão local por instância.'],
+            byGrade: [['200,00% — indígenas', null, null, null], ['200,00%', '200,00%', '200,00%', null]],
+            original: ['Indígenas: 200,00%, com 2 de 2 processos. Quilombolas: 100%, com 0 de 0. Racismo: 146,67%, com 11 de 15. No gráfico por grau, aparece a série indígena do 1º grau com 200,00%.', 'meta-07.png']
+          },
+          {
+            title: 'Meta 8 · Violência doméstica e feminicídio',
+            cnj: [[['109,53%', 'violência doméstica'], ['124,44%', 'feminicídio']], cnjCorte, '1.178 de 1.195 em violência doméstica e 42 de 45 em feminicídio.'],
+            alvank: [[['109,64%', 'cumprimento no cartão local']], localDez],
+            byGrade: [[['109,39% violência doméstica', '123,58% feminicídio'], ['111,11% violência doméstica', '133,33% feminicídio'], '111,11% violência doméstica', null], ['109,49%', '111,11%', '111,11%', null]],
+            original: ['O Word apresenta o título da Meta 8. Os percentuais acima foram consultados nos painéis.']
+          },
+          {
+            title: 'Meta 10 · Direitos da criança e do adolescente',
+            cnj: [[['107,94%', '1º grau'], ['101,01%', '2º grau']], cnjCorte, '1º grau: 918 de 945 resolvidos. 2º grau: 66 de 66 resolvidos.'],
+            alvank: [[['110,81%', '1º grau'], ['100,00%', '2º grau']], localDez, 'O cartão indicava zero processos necessários para cumprir em ambas as instâncias.'],
+            gradeTitle: 'Cumprimento por grau · Meta 10',
+            byGrade: [['107,94%', '101,01%', 'Fora do recorte', 'Fora do recorte'], ['110,81%', '100,00%', 'Fora do recorte', 'Fora do recorte']],
+            method: 'Regra da Justiça Estadual em 2026: julgar 90% dos casos elegíveis no 1º grau e 99% no 2º grau. A apuração considera processos distribuídos até 31/12/2024 nas competências de Infância e Juventude cível e de apuração de ato infracional.'
+          }
+        ]
+      },
+      {
+        id: 'violencia',
+        title: 'Violência contra a mulher',
+        cards: [
+          {
+            title: 'Violência doméstica e familiar',
+            cnj: [[['4.820', 'novos'], ['4.296', 'julgados'], ['3.923', 'baixados'], ['4.872', 'pendentes']], cnjCorte, '213 dias de tempo médio até o primeiro julgamento.'],
+            alvank: [[['678', 'pendentes líquidos']], localNov, '158 dias no indicador de tempo do prêmio.'],
+            gradeTitle: 'Por grau · IAD no CNJ e tempo e pendentes na Alvank',
+            byGrade: [[['83,6% IAD', '4.460 novos'], ['92,2% IAD', '350 novos'], ['142,9% IAD', '10 novos'], null], [['158 dias', '677 pendentes líquidos'], null, ['129 dias', '1 pendente líquido'], null]]
+          },
+          {
+            title: 'Feminicídio',
+            cnj: [[['75', 'novos'], ['99', 'julgados'], ['75', 'baixados'], ['122', 'pendentes']], cnjCorte, 'Dos novos, 57 consumados (76%) e 18 tentados (24%).'],
+            alvank: [[['24', 'pendentes líquidos']], localNov, '196 dias no indicador de tempo do prêmio.'],
+            gradeTitle: 'Por grau · IAD no CNJ e tempo e pendentes na Alvank',
+            byGrade: [[['129,4% IAD', '27 novos'], ['81,5% IAD', '48 novos'], null, null], [['196 dias', '24 pendentes líquidos'], null, null, null]]
+          },
+          {
+            title: 'Medidas protetivas de urgência',
+            cnj: [[['4.076', 'total exibido'], ['2.740', 'concessões'], ['158', 'denegações']], cnjCorte, 'Entre concessões e denegações, 95% foram concessões. O painel exibe 1 dia no indicador de tempo.'],
+            alvank: [[['3.793', 'processos'], ['17 h 07 min', 'indicador de tempo']], localNov, 'O cartão consolidado repetiu o total com os filtros individuais de grau.'],
+            gradeTitle: 'Por grau · percentual de concessões entre decisões de concessão ou denegação',
+            byGrade: [[['95%', '2.737 concessões e 157 denegações'], 'Sem base', ['75%', '3 concessões e 1 denegação'], null], [null, null, null, null]]
+          }
+        ]
+      }
+    ];
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function reading(source, [metrics, reference, details]) {
+      const panel = element('div', 'reading ' + source);
+      panel.append(element('p', 'reading-name', source === 'cnj' ? 'CNJ' : 'ALVANK'));
+      if (metrics.length) {
+        const list = element('dl', 'metrics');
+        for (const [value, label] of metrics) {
+          const metric = element('div', 'metric');
+          metric.append(element('dt', '', label || 'Valor'), element('dd', '', value));
+          if (!label) metric.firstChild.hidden = true;
+          list.append(metric);
+        }
+        panel.append(list);
+      } else {
+        panel.append(element('p', 'details', 'Resultados por instância na tabela abaixo.'));
+      }
+      panel.append(element('p', 'reference', reference));
+      if (details) panel.append(element('p', 'details', details));
+      return panel;
+    }
+
+    function gradeTable(card) {
+      const table = element('table', 'grades');
+      const titles = element('tr');
+      for (const label of ['Grau', 'CNJ', 'Alvank']) {
+        const header = element('th', '', label);
+        header.scope = 'col';
+        titles.append(header);
+      }
+      const head = element('thead');
+      head.append(titles);
+      const body = element('tbody');
+      const covered = card.byGrade.map(() => 0);
+      for (const [index, grade] of grades.entries()) {
+        const row = element('tr');
+        const header = element('th', '', grade);
+        header.scope = 'row';
+        row.append(header);
+        for (const [source, values] of card.byGrade.entries()) {
+          if (covered[source]) {
+            covered[source] -= 1;
+            continue;
+          }
+          const result = values[index];
+          const cell = element('td', result ? '' : 'blank');
+          if (result?.span) {
+            cell.rowSpan = result.span;
+            covered[source] = result.span - 1;
+            cell.append(element('strong', 'grade-value', result.value), element('span', 'grade-value', result.label));
+          } else {
+            const lines = Array.isArray(result) ? result : [result || '—'];
+            for (const line of lines) cell.append(element('span', 'grade-value', line));
+          }
+          if (!result) cell.setAttribute('aria-label', 'Sem valor publicado ou confirmado');
+          row.append(cell);
+        }
+        body.append(row);
+      }
+      table.append(element('caption', '', card.gradeTitle || 'Resultados por grau'), head, body);
+      return table;
+    }
+
+    function originalData([description, image]) {
+      const details = element('details', 'original');
+      details.append(element('summary', '', 'Dados do arquivo enviado'), element('p', '', description));
+      if (image) {
+        const link = element('a', '', 'Abrir captura do Word ↗');
+        link.href = 'apuracao-tjac-2026/' + image;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        details.append(link);
+      }
+      return details;
+    }
+
+    const container = document.querySelector('#comparativo');
+    for (const group of groups) {
+      const section = element('section', 'group');
+      section.dataset.group = group.id;
+      section.setAttribute('aria-labelledby', 'titulo-' + group.id);
+      const heading = element('h2', '', group.title);
+      heading.id = 'titulo-' + group.id;
+      const cards = element('div', 'cards');
+      for (const card of group.cards) {
+        const article = element('article');
+        const pair = element('div', 'pair');
+        pair.append(reading('cnj', card.cnj), reading('alvank', card.alvank));
+        article.append(element('h3', '', card.title), pair, gradeTable(card));
+        if (card.method) article.append(element('p', 'method', card.method));
+        if (card.original) article.append(originalData(card.original));
+        cards.append(article);
+      }
+      section.append(heading, cards);
+      container.append(section);
+    }
+
+    const filters = document.querySelectorAll('[data-filter]');
+    for (const button of filters) {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        for (const option of filters) option.setAttribute('aria-pressed', String(option === button));
+        for (const section of container.children) {
+          section.hidden = filter !== 'todos' && section.dataset.group !== filter;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
